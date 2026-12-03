@@ -29,7 +29,7 @@ dependencies {
 		annotationProcessor("org.mapstruct:mapstruct-processor:1.6.3")
 		implementation("org.mapstruct:mapstruct:1.6.3")
 		implementation("io.quarkiverse.azureservices:quarkus-azure-storage-blob:1.2.5")
-		implementation("io.quarkiverse.mcp:quarkus-mcp-server-http:2.0.0")
+		implementation("io.quarkiverse.mcp:quarkus-mcp-server-http:3.0.0.Alpha1")
 
 		kapt("org.mapstruct:mapstruct-processor:1.6.3")
 
@@ -88,7 +88,7 @@ dependencies {
 	implementation("io.smallrye.reactive:smallrye-reactive-messaging-kafka")
 
 	//mcp
-	//implementation("io.quarkiverse.mcp:quarkus-mcp-server-http")
+	implementation("io.quarkiverse.mcp:quarkus-mcp-server-http")
 	
 	//h2
 	runtimeOnly("com.h2database:h2")
@@ -139,7 +139,7 @@ tasks.register<Exec>("dockerImageNative") { description = "native image"; group 
 		System.setProperty("quarkus.native.container-build", "true")
 		System.setProperty("quarkus.container-image.build", "true")
 
-		System.setProperty("quarkus.native.native-image-xmx", "6000m")
+		System.setProperty("quarkus.native.native-image-xmx", "7000m")
 		System.setProperty("quarkus.container-image.image", "${dockerRegistry}/${project.name}:${project.version}")
 
 		commandLine("/bin/sh", "-c", "docker push ${dockerRegistry}/${project.name}:${project.version}")
