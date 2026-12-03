@@ -130,6 +130,7 @@ tasks.register<Exec>("dockerImageNative") { description = "native image"; group 
 	if (gradle.startParameter.taskNames.contains("dockerImageNative")) {
 		if (System.getProperty("os.arch").equals("aarch64")) {
 			System.setProperty("quarkus.jib.platforms", "linux/arm64/v8")
+			System.setProperty("quarkus.native.additional-build-args-append", "-H:-AOTSingleCallsiteInline") //(https://github.com/quarkusio/quarkus/issues/57390).
 		}
 
 		System.setProperty("quarkus.native.builder-image", "quay.io/quarkus/ubi-quarkus-mandrel-builder-image:jdk-25")
