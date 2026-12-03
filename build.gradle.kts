@@ -10,14 +10,14 @@ val dockerRegistry = "goafabric"
 plugins {
 	java
 	jacoco
-	id("io.quarkus") version "3.40.1.2"
-	id("net.researchgate.release") version "3.2.0"
-	id("org.sonarqube") version "7.6.0.18749"
+	id("io.quarkus") version "4.0.1"
+	id("net.researchgate.release") version "3.1.0"
+	id("org.sonarqube") version "7.4.0.8496"
 
-	kotlin("jvm") version "2.4.21"
-	kotlin("plugin.jpa") version "2.4.21"
-	kotlin("plugin.allopen") version "2.4.21"
-	kotlin("kapt") version "2.4.21"
+	kotlin("jvm") version "2.4.10"
+	kotlin("plugin.jpa") version "2.4.10"
+	kotlin("plugin.allopen") version "2.4.10"
+	kotlin("kapt") version "2.4.10"
 }
 
 repositories {
@@ -29,17 +29,17 @@ dependencies {
 		annotationProcessor("org.mapstruct:mapstruct-processor:1.6.3")
 		implementation("org.mapstruct:mapstruct:1.6.3")
 		implementation("io.quarkiverse.azureservices:quarkus-azure-storage-blob:1.2.5")
-		implementation("io.quarkiverse.mcp:quarkus-mcp-server-http:2.1.0")
+		implementation("io.quarkiverse.mcp:quarkus-mcp-server-http:3.0.0.Alpha1")
 
 		kapt("org.mapstruct:mapstruct-processor:1.6.3")
 
 		testImplementation("org.assertj:assertj-core:3.27.7")
-		testImplementation("com.tngtech.archunit:archunit-junit5:1.5.1")
-		testImplementation("org.mockito.kotlin:mockito-kotlin:6.4.0")
+		testImplementation("com.tngtech.archunit:archunit-junit5:1.5.0")
+		testImplementation("org.mockito.kotlin:mockito-kotlin:6.3.0")
 	}
 
-	kapt(enforcedPlatform("io.quarkus:quarkus-bom:3.40.1.2"))
-	implementation(enforcedPlatform("io.quarkus:quarkus-bom:3.40.1.2"))
+	kapt(enforcedPlatform("io.quarkus:quarkus-bom:4.0.1"))
+	implementation(enforcedPlatform("io.quarkus:quarkus-bom:4.0.1"))
 }
 dependencies {
 	//web
@@ -81,8 +81,7 @@ dependencies {
 
 	//kotlin
 	implementation("io.quarkus:quarkus-kotlin")
-	implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
-	implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
+	implementation("tools.jackson.module:jackson-module-kotlin")
 
 	//kafka
 	implementation("io.quarkus:quarkus-messaging-kafka")
@@ -103,6 +102,9 @@ dependencies {
 
 	testImplementation("org.mockito.kotlin:mockito-kotlin")
 	testImplementation("io.quarkus:quarkus-junit-mockito")
+
+	// RestAssured still uses Jackson 2 internally and needs the Java 8 date/time module for DTOs
+	testImplementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
 
 	testImplementation("io.quarkus:quarkus-test-kafka-companion")
 
@@ -137,7 +139,7 @@ tasks.register<Exec>("dockerImageNative") { description = "native image"; group 
 		System.setProperty("quarkus.native.container-build", "true")
 		System.setProperty("quarkus.container-image.build", "true")
 
-		System.setProperty("quarkus.native.native-image-xmx", "6000m")
+		System.setProperty("quarkus.native.native-image-xmx", "7000m")
 		System.setProperty("quarkus.container-image.image", "${dockerRegistry}/${project.name}:${project.version}")
 
 		commandLine("/bin/sh", "-c", "docker push ${dockerRegistry}/${project.name}:${project.version}")
